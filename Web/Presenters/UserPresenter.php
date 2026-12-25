@@ -733,7 +733,7 @@ final class UserPresenter extends OpenVKPresenter
                     }
                 }
 
-                if (!$user->setShortCode(empty($this->postParam("sc")) ? null : $this->postParam("sc"))) {
+                if ($this->postParam("sc") !== null && !$user->setShortCode(empty($this->postParam("sc")) ? null : $this->postParam("sc"))) {
                     $this->flashFail("err", tr("error"), tr("error_shorturl_incorrect"));
                 }
             } elseif ($_GET['act'] === "privacy") {
